@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Furigana Injector",
+  "version": "3.0.0",
+  "description": "Adds furigana above kanji, with hover tooltips showing readings, English translations (JMdict), and pitch accent patterns (kanjium).",
+  "permissions": ["activeTab", "storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dictionary.js", "hover_data.js", "tokenizer.js", "content.js", "hover.js"],
+      "css": ["furigana.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

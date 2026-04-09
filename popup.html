@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 270px;
+    font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 20px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .header .icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+  .header h1 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .header .sub {
+    font-size: 11px;
+    color: #888;
+    margin-top: 2px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #16213e;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+  }
+  .toggle-row label {
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .toggle-row .desc {
+    font-size: 10px;
+    color: #666;
+    margin-top: 2px;
+  }
+  .switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: #333;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.25s;
+  }
+  .switch input:checked + .slider {
+    background: #e94560;
+  }
+  .switch input:checked + .slider::before {
+    transform: translateX(20px);
+  }
+  .stats {
+    text-align: center;
+    font-size: 10px;
+    color: #555;
+    padding-top: 10px;
+    border-top: 1px solid #222;
+    margin-top: 10px;
+  }
+  .stats span { color: #e94560; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="icon">振</div>
+    <div>
+      <h1>Furigana Injector</h1>
+      <div class="sub">漢字の読み方を表示</div>
+    </div>
+  </div>
+
+  <div class="toggle-row">
+    <div>
+      <label for="toggle">Furigana</label>
+      <div class="desc">Show readings above kanji</div>
+    </div>
+    <div class="switch">
+      <input type="checkbox" id="toggle" checked>
+      <span class="slider"></span>
+    </div>
+  </div>
+
+  <div class="toggle-row">
+    <div>
+      <label for="hoverToggle">Hover details</label>
+      <div class="desc">Translation & pitch accent</div>
+    </div>
+    <div class="switch">
+      <input type="checkbox" id="hoverToggle" checked>
+      <span class="slider"></span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <span>214K</span> readings · <span>59K</span> translations · <span>54K</span> pitch accents
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
