@@ -1,5 +1,5 @@
 /**
- * Furigana Injector — Background Service Worker
+ * Furigana Injector - Background Service Worker
  */
 
 chrome.runtime.onInstalled.addListener(() => {

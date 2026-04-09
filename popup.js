@@ -1,15 +1,17 @@
 const toggle = document.getElementById("toggle");
 const hoverToggle = document.getElementById("hoverToggle");
 
-function sendToTab(msg) {
+function sendToTab(message) {
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-    if (tabs[0]) {
-      chrome.tabs.sendMessage(tabs[0].id, msg).catch(() => {});
-    }
+    const activeTab = tabs[0];
+    if (!activeTab?.id) return;
+
+    chrome.tabs.sendMessage(activeTab.id, message, () => {
+      void chrome.runtime.lastError;
+    });
   });
 }
 
-// Load initial state
 chrome.storage.local.get(["furiganaEnabled", "hoverEnabled"], (result) => {
   toggle.checked = result.furiganaEnabled !== false;
   hoverToggle.checked = result.hoverEnabled !== false;

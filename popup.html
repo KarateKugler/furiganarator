@@ -1,130 +1,273 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furigana Injector</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --lime: #d4ff00;
+    --lime-dark: #b3cc00;
+    --ink: #000000;
+    --paper: #ffffff;
+    --rule: #4b5563;
+    --stroke-thin: 2px;
+    --stroke: 3px;
+    --r-sm: 4px;
+    --r-md: 6px;
+    --s-1: 4px;
+    --s-2: 8px;
+    --s-3: 12px;
+    --s-4: 16px;
+    --s-5: 20px;
+    --lift-sm: 2px;
+    --lift-md: 3px;
+    --lift-lg: 6px;
+    --font-sans: "Inter", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+    --font-jp: "Hiragino Kaku Gothic Pro", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
   body {
-    width: 270px;
-    font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
-    background: #1a1a2e;
-    color: #e0e0e0;
-    padding: 20px;
+    width: 296px;
+    padding: var(--s-3);
+    background:
+      linear-gradient(135deg, rgba(212, 255, 0, 0.18), transparent 35%),
+      #ffffff;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
   }
+
+  .popup {
+    overflow: hidden;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--r-md);
+    background: var(--paper);
+    box-shadow:
+      var(--lift-lg) var(--lift-lg) 0 0 var(--lime),
+      var(--lift-lg) var(--lift-lg) 0 var(--stroke) var(--ink);
+  }
+
   .header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
+    padding: var(--s-4);
+    border-bottom: var(--stroke) solid var(--ink);
+    background: var(--lime);
   }
-  .header .icon {
-    font-size: 28px;
-    line-height: 1;
+
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: var(--s-2);
+    padding: 2px 6px;
+    border: var(--stroke-thin) solid var(--ink);
+    border-radius: var(--r-sm);
+    background: var(--paper);
+    font-size: 9px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
   }
-  .header h1 {
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
+
+  h1 {
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.64px;
+    font-family: var(--font-sans);
   }
-  .header .sub {
-    font-size: 11px;
-    color: #888;
-    margin-top: 2px;
+
+  .sub {
+    margin-top: var(--s-2);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
   }
+
+  .body {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-3);
+  }
+
   .toggle-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #16213e;
-    border-radius: 10px;
-    padding: 12px 16px;
-    margin-bottom: 8px;
-  }
-  .toggle-row label {
-    font-size: 13px;
+    gap: var(--s-3);
+    padding: var(--s-3);
+    border: var(--stroke-thin) solid var(--ink);
+    border-radius: var(--r-sm);
+    background: var(--paper);
+    box-shadow: var(--lift-md) var(--lift-md) 0 0 var(--ink);
+    transition: transform 100ms ease, box-shadow 100ms ease, background-color 120ms ease;
     cursor: pointer;
   }
-  .toggle-row .desc {
-    font-size: 10px;
-    color: #666;
-    margin-top: 2px;
+
+  .toggle-row:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: calc(var(--lift-md) + 1px) calc(var(--lift-md) + 1px) 0 0 var(--ink);
   }
+
+  .toggle-row:active {
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 0 var(--ink);
+  }
+
+  .label {
+    display: grid;
+    gap: var(--s-1);
+  }
+
+  .label strong {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .label span {
+    color: var(--rule);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
   .switch {
     position: relative;
     width: 44px;
     height: 24px;
-    flex-shrink: 0;
+    flex: 0 0 auto;
   }
-  .switch input { opacity: 0; width: 0; height: 0; }
+
+  .switch input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
   .slider {
     position: absolute;
     inset: 0;
-    background: #333;
-    border-radius: 24px;
-    cursor: pointer;
-    transition: background 0.25s;
+    border: var(--stroke-thin) solid var(--ink);
+    border-radius: var(--r-sm);
+    background: var(--paper);
   }
+
   .slider::before {
     content: "";
     position: absolute;
-    width: 18px;
-    height: 18px;
-    left: 3px;
-    bottom: 3px;
-    background: #fff;
-    border-radius: 50%;
-    transition: transform 0.25s;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border: var(--stroke-thin) solid var(--ink);
+    border-radius: var(--r-sm);
+    background: var(--ink);
+    transition: transform 100ms ease, background-color 120ms ease;
   }
+
   .switch input:checked + .slider {
-    background: #e94560;
+    background: var(--lime);
   }
+
   .switch input:checked + .slider::before {
     transform: translateX(20px);
+    background: var(--ink);
   }
+
   .stats {
-    text-align: center;
-    font-size: 10px;
-    color: #555;
-    padding-top: 10px;
-    border-top: 1px solid #222;
-    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: var(--stroke) solid var(--ink);
+    background: var(--ink);
   }
-  .stats span { color: #e94560; }
+
+  .stat {
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .stat + .stat {
+    border-left: 1px solid rgba(212, 255, 0, 0.3);
+  }
+
+  .stat strong {
+    display: block;
+    color: var(--lime);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.16px;
+    font-feature-settings: "ss01", "tnum";
+  }
+
+  .stat span {
+    display: block;
+    margin-top: 4px;
+    color: var(--paper);
+    font-size: 9px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
 </style>
 </head>
 <body>
-  <div class="header">
-    <div class="icon">振</div>
-    <div>
-      <h1>Furigana Injector</h1>
-      <div class="sub">漢字の読み方を表示</div>
+  <div class="popup">
+    <div class="header">
+      <div class="eyebrow">Reading Assist</div>
+      <h1>Furigana</h1>
+      <div class="sub">漢字の読みを即座に補う</div>
     </div>
-  </div>
 
-  <div class="toggle-row">
-    <div>
-      <label for="toggle">Furigana</label>
-      <div class="desc">Show readings above kanji</div>
-    </div>
-    <div class="switch">
-      <input type="checkbox" id="toggle" checked>
-      <span class="slider"></span>
-    </div>
-  </div>
+    <div class="body">
+      <label class="toggle-row" for="toggle">
+        <div class="label">
+          <strong>Furigana</strong>
+          <span>Show readings in-line</span>
+        </div>
+        <span class="switch">
+          <input type="checkbox" id="toggle" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
 
-  <div class="toggle-row">
-    <div>
-      <label for="hoverToggle">Hover details</label>
-      <div class="desc">Translation & pitch accent</div>
+      <label class="toggle-row" for="hoverToggle">
+        <div class="label">
+          <strong>Hover Detail</strong>
+          <span>Meaning and pitch accent</span>
+        </div>
+        <span class="switch">
+          <input type="checkbox" id="hoverToggle" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
     </div>
-    <div class="switch">
-      <input type="checkbox" id="hoverToggle" checked>
-      <span class="slider"></span>
-    </div>
-  </div>
 
-  <div class="stats">
-    <span>214K</span> readings · <span>59K</span> translations · <span>54K</span> pitch accents
+    <div class="stats">
+      <div class="stat">
+        <strong>214K</strong>
+        <span>Readings</span>
+      </div>
+      <div class="stat">
+        <strong>59K</strong>
+        <span>Glosses</span>
+      </div>
+      <div class="stat">
+        <strong>54K</strong>
+        <span>Pitch</span>
+      </div>
+    </div>
   </div>
 
   <script src="popup.js"></script>
