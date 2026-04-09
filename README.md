@@ -46,12 +46,5 @@ That still feels a little absurd, but in a good way.
 
 ## Name
 
-I guess **Furiganarator** is a decent name. Good enough.
+I guess **Furiganarator** is a good name. haha
 
-## Status
-
-Current project status lives in [project.md](./project.md).
-
-## Git
-
-Of course, git below.
